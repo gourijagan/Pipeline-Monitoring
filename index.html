@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Multi-Pipeline Monitoring System</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js CDN for graph -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <h1>Smart Multi-Pipeline Monitoring & Leakage Detection</h1>
+
+    <!-- Pipeline Selection -->
+    <div class="card">
+        <label>Select Pipeline Type:</label>
+        <select id="pipelineType">
+            <option value="water">Water</option>
+            <option value="gas">Gas</option>
+            <option value="oil">Oil</option>
+            <option value="chemical">Chemical</option>
+        </select>
+
+        <button onclick="startMonitoring()">Start Monitoring</button>
+        <button onclick="stopMonitoring()">Stop Monitoring</button>
+    </div>
+
+    <!-- Sensor Data -->
+    <div class="card">
+        <h2>Live Sensor Data</h2>
+        <p>Input Flow: <span id="inputFlow">0</span> L/min</p>
+        <p>Output Flow: <span id="outputFlow">0</span> L/min</p>
+        <p>Pressure: <span id="pressure">0</span> PSI</p>
+    </div>
+
+    <!-- Status -->
+    <div class="card">
+        <h2>Status</h2>
+        <h3 id="status">NOT STARTED</h3>
+    </div>
+
+    <!-- Graph -->
+    <div class="card">
+        <h2>Pressure Graph</h2>
+        <canvas id="pressureChart"></canvas>
+    </div>
+
+    <!-- History Table -->
+    <div class="card">
+        <h2>Reading History</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Input</th>
+                    <th>Output</th>
+                    <th>Pressure</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="historyTable"></tbody>
+        </table>
+    </div>
+ <button onclick="clearHistory()">Clear History</button>
+<script src="script.js"></script>
+</body>
+</html>
